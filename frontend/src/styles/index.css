@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background-color: #F8FAF5;
+  color: #1F2933;
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #6B7280; }
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-border shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-[#bb9040];
+  }
+  .btn-olive {
+    @apply btn bg-olive text-white hover:bg-[#33503a];
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-darktext hover:bg-bg border border-border;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-[#962c20];
+  }
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-border bg-white text-darktext focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary;
+  }
+  .label {
+    @apply block text-sm font-medium text-darktext mb-1;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* Leaflet : assurer qu'il se voit dans nos cartes */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.75rem;
+  z-index: 0;
+}
